@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Join the waitlist | Kindred Cycle"
+	description="Join the Kindred Cycle waitlist for early access to a thoughtful PCOS lifestyle management app."
+	currentPath="/waitlist"
+>
+	<section class="waitlist-hero">
+		<div class="waitlist-intro">
+			<a class="back-link" href="/"><span aria-hidden="true">←</span> Back to home</a>
+			<p class="eyebrow">A calmer kind of PCOS support</p>
+			<h1>Make room for progress that actually fits your life.</h1>
+			<p class="hero-lede">
+				We’re creating a thoughtful companion for routines, symptom patterns, and everyday choices—without
+				turning your health into another full-time job.
+			</p>
+
+			<div class="promise-list" aria-label="What to expect">
+				<div>
+					<span>01</span>
+					<p>Flexible routines shaped around your energy and priorities.</p>
+				</div>
+				<div>
+					<span>02</span>
+					<p>Simple pattern tracking that helps you see the bigger picture.</p>
+				</div>
+				<div>
+					<span>03</span>
+					<p>Encouragement grounded in consistency, not perfection.</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="waitlist-card">
+			<div class="waitlist-card__header">
+				<span class="mini-mark" aria-hidden="true"></span>
+				<p>Early access list</p>
+			</div>
+			<h2>Be part of the first circle.</h2>
+			<p class="form-description">Sign up to get an early look and occasional product updates as we build.</p>
+
+			<form
+				id="waitlist-form"
+				name="pcos-app-waitlist"
+				method="POST"
+				data-netlify="true"
+				netlify-honeypot="bot-field"
+			>
+				<input type="hidden" name="form-name" value="pcos-app-waitlist" />
+				<p class="honeypot">
+					<label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+				</p>
+
+				<label for="name">Name <span>Optional</span></label>
+				<input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" />
+
+				<label for="email">Email address</label>
+				<input
+					id="email"
+					name="email"
+					type="email"
+					autocomplete="email"
+					placeholder="you@example.com"
+					required
+				/>
+
+				<button class="button button--primary form-submit" type="submit">
+					<span>Join the waitlist</span>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6" /></svg>
+				</button>
+				<p class="privacy-note">No spam. Just meaningful updates about the app.</p>
+			</form>
+
+			<div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+				<svg viewBox="0 0 40 40" aria-hidden="true"><path d="m12 20 5.2 5.2L29 13.5" /></svg>
+				<h3>You’re on the list.</h3>
+				<p>Thanks for joining us. We’ll share more as Kindred Cycle takes shape.</p>
+			</div>
+			<p class="form-error" id="form-error" role="alert" hidden>
+				Something went wrong. Please check your connection and try again.
+			</p>
+		</div>
+	</section>
+
+	<script>
+		const form = document.querySelector<HTMLFormElement>('#waitlist-form');
+		const successMessage = document.querySelector<HTMLElement>('#form-success');
+		const errorMessage = document.querySelector<HTMLElement>('#form-error');
+
+		form?.addEventListener('submit', async (event) => {
+			event.preventDefault();
+
+			const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+			const submitLabel = submitButton?.querySelector('span');
+			const formData = new FormData(form);
+			const encodedData = new URLSearchParams(
+				Array.from(formData.entries(), ([key, value]) => [key, String(value)])
+			);
+
+			if (submitButton) submitButton.disabled = true;
+			if (submitLabel) submitLabel.textContent = 'Joining…';
+			if (errorMessage) errorMessage.hidden = true;
+
+			try {
+				const response = await fetch('/waitlist/', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+					body: encodedData.toString()
+				});
+
+				if (!response.ok) throw new Error('Submission failed');
+
+				form.hidden = true;
+				if (successMessage) {
+					successMessage.hidden = false;
+					successMessage.focus();
+				}
+			} catch {
+				if (errorMessage) errorMessage.hidden = false;
+				if (submitButton) submitButton.disabled = false;
+				if (submitLabel) submitLabel.textContent = 'Join the waitlist';
+			}
+		});
+	</script>
+</BaseLayout>
