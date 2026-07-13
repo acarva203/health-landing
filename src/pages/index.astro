@@ -1,17 +1,49 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Kindred Cycle | PCOS lifestyle support"
+	description="A gentler way to build sustainable routines for life with PCOS."
+	currentPath="/"
+>
+	<section class="home-hero">
+		<div class="home-hero__copy">
+			<p class="eyebrow">PCOS support, built around real life</p>
+			<h1>Healthy rhythms, without the all-or-nothing pressure.</h1>
+			<p class="hero-lede">
+				Kindred Cycle is a lifestyle management app in progress—designed to help you notice patterns,
+				build realistic routines, and keep your whole picture in view.
+			</p>
+			<div class="hero-actions">
+				<a class="button button--primary" href="/waitlist">Get early access</a>
+				<span>Thoughtful tools. No perfection required.</span>
+			</div>
+		</div>
+
+		<div class="rhythm-card" aria-label="Example daily rhythm preview">
+			<div class="rhythm-card__top">
+				<span>Today’s rhythm</span>
+				<span class="status-dot">Steady</span>
+			</div>
+			<div class="rhythm-card__dial">
+				<div>
+					<strong>3</strong>
+					<span>small wins</span>
+				</div>
+			</div>
+			<ul>
+				<li><span class="check-mark"></span>Protein-forward breakfast</li>
+				<li><span class="check-mark"></span>Ten-minute walk</li>
+				<li><span class="check-mark"></span>Evening wind-down</li>
+			</ul>
+			<p>Progress can be quiet and still count.</p>
+		</div>
+	</section>
+
+	<section class="home-note" aria-label="Our approach">
+		<p>Designed for the space between appointments.</p>
+		<h2>One clear place for the habits, symptoms, and patterns that matter to you.</h2>
+		<a href="/waitlist">Be first to know when it’s ready <span aria-hidden="true">→</span></a>
+	</section>
+</BaseLayout>

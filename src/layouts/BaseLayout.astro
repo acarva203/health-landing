@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+	currentPath?: '/' | '/waitlist';
+}
+
+const { title, description, currentPath = '/' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+	</head>
+	<body>
+		<div class="site-shell">
+			<header class="site-header">
+				<a class="brand" href="/" aria-label="Kindred Cycle home">
+					<svg viewBox="0 0 32 32" aria-hidden="true">
+						<path d="M7.4 17.8c0-6 3.7-10.9 8.6-10.9s8.6 4.9 8.6 10.9c0 4.7-3.4 7.4-8.6 7.4s-8.6-2.7-8.6-7.4Z" />
+						<path d="M11.2 13.2c1.7 1.3 3.3 1.9 4.8 1.9s3.1-.6 4.8-1.9" />
+					</svg>
+					<span>Kindred Cycle</span>
+				</a>
+				<nav aria-label="Main navigation">
+					<a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
+					<a
+						class="nav-cta"
+						href="/waitlist"
+						aria-current={currentPath === '/waitlist' ? 'page' : undefined}>Join the waitlist</a
+					>
+				</nav>
+			</header>
+
+			<main>
+				<slot />
+			</main>
+
+			<footer class="site-footer">
+				<p>Small, steady support for life with PCOS.</p>
+				<p>© {new Date().getFullYear()} Kindred Cycle</p>
+			</footer>
+		</div>
+	</body>
+</html>
